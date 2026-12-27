@@ -45,12 +45,17 @@
 
 5. README の「システムの性質」を、そのライブラリの実際に合わせて直す。初めの値は、自分のプロセスを持たないライブラリのものである。
 
-6. `direnv allow` か `devenv shell` で開発環境を起動し、できた `devenv.lock` をコミットする。
+6. `direnv allow` か `devenv shell` で開発環境を起動し、`devenv.lock` を作る。このファイルは Git で追跡する。
 
-7. 統合ブランチ `develop` を作り、脆弱性の非公開の報告を有効にする。
+7. ここまでの変更を `main` にコミットしてプッシュし、統合ブランチ `develop` を作り、脆弱性の非公開の報告を有効にする。
+   `main` へ直接コミットするのは、この初回だけである。
 
    ```sh
+   git add -A
+   git commit -m 'chore: ライブラリの初期構成の追加'
+   git push origin main
    git switch -c develop
+   git push -u origin develop
    gh api -X PUT repos/YukiIto1999/<リポジトリ名>/private-vulnerability-reporting
    ```
 
