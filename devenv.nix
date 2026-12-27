@@ -8,8 +8,17 @@
 
   # lock file の依存と OSV の既知脆弱性の照合
   # 検出があるときと lock file が無いときは非零の終了
+  # git が無視しないファイルを外へ写して走査する。osv-scanner は外側の repository の .gitignore まで適用し、
+  # .devenv の下に置く clone では lock file を一つも見つけない
   scripts.scan-dependencies.exec = ''
-    exec osv-scanner scan source --recursive "$DEVENV_ROOT"
+    set -euo pipefail
+    tree=$(mktemp -d)
+    trap 'rm -rf "$tree"' EXIT
+    cd "$DEVENV_ROOT"
+    git ls-files -z --cached --others --exclude-standard \
+      | tar --create --null --files-from=- --ignore-failed-read \
+      | tar --extract --directory="$tree"
+    osv-scanner scan source --recursive "$tree"
   '';
 
   # 作業中の確認（build、format、lint、速いテスト）
