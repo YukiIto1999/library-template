@@ -63,11 +63,6 @@ The values use the vocabulary of the standard's README.
 {{LIBRARY}} runs inside the consumer's process and is distributed as release tags of this public repository.
 Having no process and no UI of its own, it has no value for 実行形態, 計画停止, テナント, ロケール, and 正本の所在.
 
-### Deviations from the standard
-
-There is no current deviation.
-A deviation is listed here with the default it leaves and what replaces it, the reason, who decided, and what triggers its review.
-
 ## License
 
 [MIT](LICENSE)
