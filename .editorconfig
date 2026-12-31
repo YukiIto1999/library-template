@@ -10,7 +10,7 @@ indent_size = 2
 
 [*.cs]
 indent_size = 4
-# file と関数の行数、入れ子の深さ、認知的複雑度の上限（値は SonarLint.xml）
+# file と関数の行数・入れ子の深さ・認知的複雑度の上限（値は SonarLint.xml）
 dotnet_diagnostic.S104.severity = error
 dotnet_diagnostic.S138.severity = error
 dotnet_diagnostic.S134.severity = error
