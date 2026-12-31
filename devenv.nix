@@ -33,6 +33,7 @@
   '';
 
   # 受入（コミット済みの内容だけが対象）
+  # 一つの検査が落ちた後の残りの検査の続行（一回の走行での失敗の集合の返却）
   scripts.verify-push.exec = ''
     set -euo pipefail
     cd "$DEVENV_ROOT"
@@ -43,7 +44,13 @@
       exit 1
     fi
 
-    verify
-    scan-dependencies
+    failed=()
+    for check in scan-dependencies verify; do
+      "$check" || failed+=("$check")
+    done
+    if [ "''${#failed[@]}" -gt 0 ]; then
+      echo "verify-push: 不合格 ''${failed[*]}" >&2
+      exit 1
+    fi
   '';
 }
