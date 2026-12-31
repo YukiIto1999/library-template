@@ -10,13 +10,18 @@
   # 検出があるときと lock file が無いときは非零の終了
   # 走査の対象は git が無視しないファイルの repository の外への写し
   # 理由は osv-scanner が外側の repository の .gitignore まで適用し .devenv の下の clone で lock file を見つけないこと
+  # 作業木で消した追跡ファイルは写しの対象外
+  # 読めないファイルがあるときは失敗
   scripts.scan-dependencies.exec = ''
     set -euo pipefail
     tree=$(mktemp -d)
     trap 'rm -rf "$tree"' EXIT
     cd "$DEVENV_ROOT"
-    git ls-files -z --cached --others --exclude-standard \
-      | tar --create --null --files-from=- --ignore-failed-read \
+    export LC_ALL=C
+    comm -z -23 \
+      <(git ls-files -z --cached --others --exclude-standard | sort -z -u) \
+      <(git ls-files -z --deleted | sort -z -u) \
+      | tar --create --null --files-from=- \
       | tar --extract --directory="$tree"
     osv-scanner scan source --recursive "$tree"
   '';
